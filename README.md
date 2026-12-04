@@ -24,9 +24,18 @@ database – MySQL schema
 
 All APIs were tested using Postman to verify request handling and response data.
 
-## Deployment
+## Deployment — 3-tier AWS architecture
 
-The application was deployed on AWS cloud infrastructure.
+Deployed from scratch on AWS as a 3-tier application:
+
+- **Custom VPC** — public and private subnets, with security groups and
+  IAM roles controlling access between tiers
+- **EC2** — Flask REST API running on an EC2 instance
+- **RDS MySQL** — managed MySQL database, in a private subnet
+- **Nginx** — reverse proxy in front of the Flask API
+- **DuckDNS** — custom subdomain pointing at the deployment
+
+Flow: client → Nginx (EC2, public subnet) → Flask API (EC2) → RDS MySQL (private subnet).
 
 ## Future Improvements
 
